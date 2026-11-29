@@ -154,7 +154,14 @@ GROUP BY dia_semana, hora;
 CREATE OR REPLACE VIEW vw_dash_perfil_clientes AS
 SELECT u.id_usuario AS idUsuario, u.nome, u.telefone,
        CASE WHEN u.dt_nasc IS NULL THEN NULL
-            ELSE DATEDIFF('YEAR', u.dt_nasc, CURRENT_DATE) END AS idade,
+            ELSE EXTRACT(YEAR FROM CURRENT_DATE) - EXTRACT(YEAR FROM u.dt_nasc)
+                 - CASE
+                     WHEN EXTRACT(MONTH FROM CURRENT_DATE) < EXTRACT(MONTH FROM u.dt_nasc)
+                       OR (EXTRACT(MONTH FROM CURRENT_DATE) = EXTRACT(MONTH FROM u.dt_nasc)
+                           AND EXTRACT(DAY FROM CURRENT_DATE) < EXTRACT(DAY FROM u.dt_nasc))
+                     THEN 1 ELSE 0
+                   END
+       END AS idade,
        u.cidade,
        COALESCE(NULLIF(u.regiao, ''), NULLIF(u.cidade, ''), 'Não informado') AS regiao,
        COALESCE(c.quantidade_compras, 0) AS quantidade_visitas,
