@@ -58,8 +58,9 @@ public class DashboardMapper {
     }
 
     public PerfilClienteDashboardRespostaDTO paraPerfilCliente(ResultSet rs, int linha) throws SQLException {
+        Integer idade = rs.getObject("idade") == null ? null : rs.getInt("idade");
         return new PerfilClienteDashboardRespostaDTO(rs.getInt("idUsuario"), rs.getString("nome"),
-                rs.getString("telefone"), (Integer) rs.getObject("idade"), rs.getString("cidade"),
+                rs.getString("telefone"), idade, rs.getString("cidade"),
                 rs.getString("regiao"), rs.getLong("quantidade_visitas"),
                 rs.getBigDecimal("valor_total_gasto"), rs.getBigDecimal("ticket_medio"),
                 dataHora(rs, "ultima_compra"));
