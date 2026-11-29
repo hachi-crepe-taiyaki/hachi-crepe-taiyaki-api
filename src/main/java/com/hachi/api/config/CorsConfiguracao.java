@@ -6,7 +6,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.web.cors.CorsConfiguration;
-import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.Arrays;
@@ -15,8 +14,9 @@ import java.util.List;
 @Configuration
 public class CorsConfiguracao {
     @Bean
-    public CorsConfigurationSource configuracaoCors(
+    public UrlBasedCorsConfigurationSource corsConfigurationSource(
             @Value("${cors.allowedOrigins:http://localhost:5173}") List<String> origensPermitidas) {
+
         CorsConfiguration configuracao = new CorsConfiguration();
         configuracao.setAllowedOrigins(origensPermitidas);
         configuracao.setAllowCredentials(true);
@@ -33,6 +33,7 @@ public class CorsConfiguracao {
 
         UrlBasedCorsConfigurationSource origem = new UrlBasedCorsConfigurationSource();
         origem.registerCorsConfiguration("/**", configuracao);
+
         return origem;
     }
 }
