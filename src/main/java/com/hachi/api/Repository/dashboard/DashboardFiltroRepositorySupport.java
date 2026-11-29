@@ -9,9 +9,13 @@ import org.springframework.http.HttpStatus;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Component
 public class DashboardFiltroRepositorySupport {
+    private static final Set<String> COLUNAS_TEXTO = Set.of(
+            "nome", "nomeCliente", "comentario", "cidade", "regiao", "localidade", "telefone"
+    );
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
     public DashboardFiltroRepositorySupport(NamedParameterJdbcTemplate jdbcTemplate) {
@@ -45,9 +49,15 @@ public class DashboardFiltroRepositorySupport {
 
                 String parametro = "filtro" + indice++;
                 consulta.append(consulta.indexOf(" WHERE ") >= 0 ? " AND " : " WHERE ");
-                consulta.append("LOWER(CAST(").append(coluna)
-                        .append(" AS VARCHAR)) LIKE LOWER(:").append(parametro).append(")");
-                parametros.addValue(parametro, "%" + valor.trim() + "%");
+                if (COLUNAS_TEXTO.contains(filtro.getKey())) {
+                    consulta.append("LOWER(CAST(").append(coluna)
+                            .append(" AS VARCHAR)) LIKE LOWER(:").append(parametro).append(")");
+                    parametros.addValue(parametro, "%" + valor.trim() + "%");
+                } else {
+                    consulta.append("CAST(").append(coluna)
+                            .append(" AS VARCHAR) = :").append(parametro);
+                    parametros.addValue(parametro, valor.trim());
+                }
             }
         }
 
