@@ -10,10 +10,13 @@ import java.math.BigDecimal;
 
 public interface TicketDiarioDashboardRepository extends JpaRepository<TicketDiarioDashboard, LocalDate> {
 
-    @Query("SELECT e FROM TicketDiarioDashboard e WHERE (:dataCompra IS NULL OR e.dataCompra = :dataCompra)
+    @Query("""
+            SELECT e FROM TicketDiarioDashboard e WHERE (:dataCompra IS NULL OR e.dataCompra = :dataCompra)
               AND (:quantidadeCompras IS NULL OR e.quantidadeCompras = :quantidadeCompras)
               AND (:ticketMedio IS NULL OR e.ticketMedio = :ticketMedio)
-              AND (:valorTotal IS NULL OR e.valorTotal = :valorTotal) ORDER BY e.dataCompra ASC")
+              AND (:valorTotal IS NULL OR e.valorTotal = :valorTotal)
+            ORDER BY e.dataCompra ASC
+            """)
     List<TicketDiarioDashboard> buscarComFiltros(
             @Param("dataCompra") LocalDate dataCompra,
             @Param("quantidadeCompras") Long quantidadeCompras,
