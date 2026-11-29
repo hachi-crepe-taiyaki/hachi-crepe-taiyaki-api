@@ -9,8 +9,11 @@ import java.util.List;
 
 public interface OrigemClienteDashboardRepository extends JpaRepository<OrigemClienteDashboard, String> {
 
-    @Query("SELECT e FROM OrigemClienteDashboard e WHERE (:localidade IS NULL OR LOWER(e.localidade) LIKE LOWER(CONCAT('%', :localidade, '%')))
-              AND (:quantidadeClientes IS NULL OR e.quantidadeClientes = :quantidadeClientes) ORDER BY e.quantidadeClientes DESC")
+    @Query("""
+            SELECT e FROM OrigemClienteDashboard e WHERE (:localidade IS NULL OR LOWER(e.localidade) LIKE LOWER(CONCAT('%', :localidade, '%')))
+              AND (:quantidadeClientes IS NULL OR e.quantidadeClientes = :quantidadeClientes)
+            ORDER BY e.quantidadeClientes DESC
+            """)
     List<OrigemClienteDashboard> buscarComFiltros(
             @Param("localidade") String localidade,
             @Param("quantidadeClientes") Long quantidadeClientes
