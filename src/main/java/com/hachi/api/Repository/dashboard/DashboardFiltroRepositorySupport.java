@@ -21,6 +21,12 @@ public class DashboardFiltroRepositorySupport {
     public <T> List<T> buscar(String sql, Map<String, String> filtros,
                               Map<String, String> colunasPermitidas, RowMapper<T> mapeador) {
         StringBuilder consulta = new StringBuilder(sql);
+        int indiceOrdenacao = consulta.toString().toUpperCase().lastIndexOf(" ORDER BY ");
+        String ordenacao = "";
+        if (indiceOrdenacao >= 0) {
+            ordenacao = consulta.substring(indiceOrdenacao);
+            consulta.delete(indiceOrdenacao, consulta.length());
+        }
         MapSqlParameterSource parametros = new MapSqlParameterSource();
         int indice = 0;
 
@@ -45,6 +51,7 @@ public class DashboardFiltroRepositorySupport {
             }
         }
 
+        consulta.append(ordenacao);
         return jdbcTemplate.query(consulta.toString(), parametros, mapeador);
     }
 }
