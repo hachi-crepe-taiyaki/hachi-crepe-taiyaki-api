@@ -15,6 +15,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 
     long countByEmailIgnoreCase(String email);
 
+    long countByTelefone(String telefone);
+
     long countByEmailIgnoreCaseAndIdUsuarioNot(String email, Integer idUsuario);
 
     @Query("""
