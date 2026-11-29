@@ -28,21 +28,16 @@ import com.hachi.api.Entity.PerfilClienteDashboard;
 import com.hachi.api.Repository.PerfilClienteDashboardRepository;
 import com.hachi.api.DTO.PerfilClienteDashboardRespostaDTO;
 import com.hachi.api.Mapper.DashboardMapper;
-import org.springframework.data.domain.Example;
-import org.springframework.data.domain.ExampleMatcher;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Service
 @Transactional(readOnly = true)
 public class DashboardService {
-
-    private static final ExampleMatcher FILTRO = ExampleMatcher.matchingAll()
-            .withIgnoreNullValues()
-            .withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING)
-            .withIgnoreCase();
 
     private final CompraDashboardRepository compraRepositorio;
     private final FeedbackDashboardRepository feedbackRepositorio;
@@ -78,57 +73,182 @@ public class DashboardService {
         this.dashboardMapper = dashboardMapper;
     }
 
-    public List<CompraDashboardRespostaDTO> listarCompra(CompraDashboard filtro) {
-        return dashboardMapper.paraCompraLista(compraRepositorio.findAll(
-                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.DESC, "dataHora")
-        ));
+    private String normalizarFiltro(String valor) {
+        if (valor == null || valor.isBlank()) {
+            return null;
+        }
+        return valor.trim();
     }
 
-    public List<FeedbackDashboardRespostaDTO> listarFeedback(FeedbackDashboard filtro) {
-        return dashboardMapper.paraFeedbackLista(feedbackRepositorio.findAll(
-                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.DESC, "dataHora")
-        ));
+    public List<CompraDashboardRespostaDTO> listarCompra(
+            Integer idResgate,
+            Integer idUsuario,
+            String nomeCliente,
+            Integer idCodigo,
+            BigDecimal valor,
+            LocalDateTime dataHora,
+            LocalDate dataCompra,
+            Integer diaSemana,
+            Integer hora
+    ) {
+        return dashboardMapper.paraCompraLista(
+                compraRepositorio.buscarComFiltros(
+                        idResgate,
+                        idUsuario,
+                        normalizarFiltro(nomeCliente),
+                        idCodigo,
+                        valor,
+                        dataHora,
+                        dataCompra,
+                        diaSemana,
+                        hora
+                )
+        );
     }
 
-    public List<TicketDiarioDashboardRespostaDTO> listarTicketDiario(TicketDiarioDashboard filtro) {
-        return dashboardMapper.paraTicketDiarioLista(ticketDiarioRepositorio.findAll(
-                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.ASC, "dataCompra")
-        ));
+    public List<FeedbackDashboardRespostaDTO> listarFeedback(
+            Integer idFeedback,
+            Integer nota,
+            String comentario,
+            LocalDateTime dataHora,
+            Integer idUsuario,
+            String nomeCliente
+    ) {
+        return dashboardMapper.paraFeedbackLista(
+                feedbackRepositorio.buscarComFiltros(
+                        idFeedback,
+                        nota,
+                        normalizarFiltro(comentario),
+                        dataHora,
+                        idUsuario,
+                        normalizarFiltro(nomeCliente)
+                )
+        );
     }
 
-    public List<NovoClienteDashboardRespostaDTO> listarNovoCliente(NovoClienteDashboard filtro) {
-        return dashboardMapper.paraNovoClienteLista(novoClienteRepositorio.findAll(
-                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.DESC, "criadoEm")
-        ));
+    public List<TicketDiarioDashboardRespostaDTO> listarTicketDiario(
+            LocalDate dataCompra,
+            Long quantidadeCompras,
+            BigDecimal ticketMedio,
+            BigDecimal valorTotal
+    ) {
+        return dashboardMapper.paraTicketDiarioLista(
+                ticketDiarioRepositorio.buscarComFiltros(
+                        dataCompra,
+                        quantidadeCompras,
+                        ticketMedio,
+                        valorTotal
+                )
+        );
     }
 
-    public List<CartaoConcluidoDashboardRespostaDTO> listarCartaoConcluido(CartaoConcluidoDashboard filtro) {
-        return dashboardMapper.paraCartaoConcluidoLista(cartaoConcluidoRepositorio.findAll(
-                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.DESC, "dataConclusao")
-        ));
+    public List<NovoClienteDashboardRespostaDTO> listarNovoCliente(
+            Integer idUsuario,
+            String nome,
+            LocalDateTime criadoEm,
+            LocalDate dtNasc,
+            String cidade,
+            String regiao
+    ) {
+        return dashboardMapper.paraNovoClienteLista(
+                novoClienteRepositorio.buscarComFiltros(
+                        idUsuario,
+                        normalizarFiltro(nome),
+                        criadoEm,
+                        dtNasc,
+                        normalizarFiltro(cidade),
+                        normalizarFiltro(regiao)
+                )
+        );
     }
 
-    public List<FrequenciaClienteDashboardRespostaDTO> listarFrequenciaCliente(FrequenciaClienteDashboard filtro) {
-        return dashboardMapper.paraFrequenciaClienteLista(frequenciaClienteRepositorio.findAll(
-                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.DESC, "quantidadeVisitas")
-        ));
+    public List<CartaoConcluidoDashboardRespostaDTO> listarCartaoConcluido(
+            Integer idConclusao,
+            Integer idUsuario,
+            String nomeCliente,
+            LocalDateTime dataConclusao
+    ) {
+        return dashboardMapper.paraCartaoConcluidoLista(
+                cartaoConcluidoRepositorio.buscarComFiltros(
+                        idConclusao,
+                        idUsuario,
+                        normalizarFiltro(nomeCliente),
+                        dataConclusao
+                )
+        );
     }
 
-    public List<OrigemClienteDashboardRespostaDTO> listarOrigemCliente(OrigemClienteDashboard filtro) {
-        return dashboardMapper.paraOrigemClienteLista(origemClienteRepositorio.findAll(
-                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.DESC, "quantidadeClientes")
-        ));
+    public List<FrequenciaClienteDashboardRespostaDTO> listarFrequenciaCliente(
+            Integer idUsuario,
+            String nomeCliente,
+            Long quantidadeVisitas,
+            LocalDateTime primeiraVisita,
+            LocalDateTime ultimaVisita
+    ) {
+        return dashboardMapper.paraFrequenciaClienteLista(
+                frequenciaClienteRepositorio.buscarComFiltros(
+                        idUsuario,
+                        normalizarFiltro(nomeCliente),
+                        quantidadeVisitas,
+                        primeiraVisita,
+                        ultimaVisita
+                )
+        );
     }
 
-    public List<HorarioVisitaDashboardRespostaDTO> listarHorarioVisita(HorarioVisitaDashboard filtro) {
-        return dashboardMapper.paraHorarioVisitaLista(horarioVisitaRepositorio.findAll(
-                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.ASC, "diaSemana").and(Sort.by(Sort.Direction.ASC, "hora"))
-        ));
+    public List<OrigemClienteDashboardRespostaDTO> listarOrigemCliente(
+            String localidade,
+            Long quantidadeClientes
+    ) {
+        return dashboardMapper.paraOrigemClienteLista(
+                origemClienteRepositorio.buscarComFiltros(
+                        normalizarFiltro(localidade),
+                        quantidadeClientes
+                )
+        );
     }
 
-    public List<PerfilClienteDashboardRespostaDTO> listarPerfilCliente(PerfilClienteDashboard filtro) {
-        return dashboardMapper.paraPerfilClienteLista(perfilClienteRepositorio.findAll(
-                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.ASC, "nome")
-        ));
+    public List<HorarioVisitaDashboardRespostaDTO> listarHorarioVisita(
+            Integer diaSemana,
+            String nomeDia,
+            Integer hora,
+            Long quantidadeVisitas
+    ) {
+        return dashboardMapper.paraHorarioVisitaLista(
+                horarioVisitaRepositorio.buscarComFiltros(
+                        diaSemana,
+                        normalizarFiltro(nomeDia),
+                        hora,
+                        quantidadeVisitas
+                )
+        );
+    }
+
+    public List<PerfilClienteDashboardRespostaDTO> listarPerfilCliente(
+            Integer idUsuario,
+            String nome,
+            String telefone,
+            Integer idade,
+            String cidade,
+            String regiao,
+            Long quantidadeVisitas,
+            BigDecimal valorTotalGasto,
+            BigDecimal ticketMedio,
+            LocalDateTime ultimaCompra
+    ) {
+        return dashboardMapper.paraPerfilClienteLista(
+                perfilClienteRepositorio.buscarComFiltros(
+                        idUsuario,
+                        normalizarFiltro(nome),
+                        normalizarFiltro(telefone),
+                        idade,
+                        normalizarFiltro(cidade),
+                        normalizarFiltro(regiao),
+                        quantidadeVisitas,
+                        valorTotalGasto,
+                        ticketMedio,
+                        ultimaCompra
+                )
+        );
     }
 }
