@@ -11,7 +11,8 @@ import java.time.LocalDate;
 
 public interface CompraDashboardRepository extends JpaRepository<CompraDashboard, Integer> {
 
-    @Query("SELECT e FROM CompraDashboard e WHERE (:idResgate IS NULL OR e.idResgate = :idResgate)
+    @Query("""
+            SELECT e FROM CompraDashboard e WHERE (:idResgate IS NULL OR e.idResgate = :idResgate)
               AND (:idUsuario IS NULL OR e.idUsuario = :idUsuario)
               AND (:nomeCliente IS NULL OR LOWER(e.nomeCliente) LIKE LOWER(CONCAT('%', :nomeCliente, '%')))
               AND (:idCodigo IS NULL OR e.idCodigo = :idCodigo)
@@ -19,7 +20,9 @@ public interface CompraDashboardRepository extends JpaRepository<CompraDashboard
               AND (:dataHora IS NULL OR e.dataHora = :dataHora)
               AND (:dataCompra IS NULL OR e.dataCompra = :dataCompra)
               AND (:diaSemana IS NULL OR e.diaSemana = :diaSemana)
-              AND (:hora IS NULL OR e.hora = :hora) ORDER BY e.dataHora DESC")
+              AND (:hora IS NULL OR e.hora = :hora)
+            ORDER BY e.dataHora DESC
+            """)
     List<CompraDashboard> buscarComFiltros(
             @Param("idResgate") Integer idResgate,
             @Param("idUsuario") Integer idUsuario,
