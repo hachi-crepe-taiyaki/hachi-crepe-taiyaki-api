@@ -14,7 +14,8 @@ import java.util.Set;
 @Component
 public class DashboardFiltroRepositorySupport {
     private static final Set<String> COLUNAS_TEXTO = Set.of(
-            "nome", "nomeCliente", "comentario", "cidade", "regiao", "localidade", "telefone", "nomeDia"
+            "nome", "nomeCliente", "comentario", "cidade", "regiao", "localidade", "telefone", "nomeDia",
+            "dataHora", "criadoEm", "dataConclusao", "primeiraVisita", "ultimaVisita", "ultimaCompra"
     );
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
