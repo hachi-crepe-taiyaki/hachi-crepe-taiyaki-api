@@ -39,12 +39,16 @@ public class UsuarioService {
         if (repositorio.countByEmailIgnoreCase(dto.getEmail().trim()) > 0) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Este e-mail já está cadastrado.");
         }
+        if (dto.getTelefone() != null && !dto.getTelefone().isBlank()
+                && repositorio.countByTelefone(dto.getTelefone().trim()) > 0) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Este telefone já está cadastrado.");
+        }
 
         Usuario usuario = new Usuario();
         usuario.setNome(dto.getNome().trim());
         usuario.setEmail(dto.getEmail().trim().toLowerCase());
         usuario.setSenha(codificadorSenha.encode(dto.getSenha()));
-        usuario.setTelefone(dto.getTelefone());
+        usuario.setTelefone(dto.getTelefone() == null ? null : dto.getTelefone().trim());
         usuario.setDtNasc(dto.getDtNasc());
         usuario.setCidade(dto.getCidade());
         usuario.setRegiao(dto.getRegiao());
