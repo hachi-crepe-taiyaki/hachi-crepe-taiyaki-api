@@ -122,7 +122,7 @@ public class DashboardService {
 
     public List<HorarioVisitaDashboardRespostaDTO> listarHorarioVisita(HorarioVisitaDashboard filtro) {
         return dashboardMapper.paraHorarioVisitaLista(horarioVisitaRepositorio.findAll(
-                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.ASC, "diaSemana")
+                Example.of(filtro, FILTRO), Sort.by(Sort.Direction.ASC, "diaSemana").and(Sort.by(Sort.Direction.ASC, "hora"))
         ));
     }
 
