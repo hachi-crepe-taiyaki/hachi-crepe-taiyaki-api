@@ -1,17 +1,20 @@
-package com.hachi.api.DTO.dashboard;
+package com.hachi.api.DTO;
+
+import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public class NovoClienteDashboardRespostaDTO {
     private Integer idUsuario;
     private String nome;
-    private java.time.LocalDateTime criadoEm;
-    private java.time.LocalDate dtNasc;
+    private LocalDateTime criadoEm;
+    private LocalDate dtNasc;
     private String cidade;
     private String regiao;
 
     public NovoClienteDashboardRespostaDTO() {
     }
 
-    public NovoClienteDashboardRespostaDTO(Integer idUsuario, String nome, java.time.LocalDateTime criadoEm, java.time.LocalDate dtNasc, String cidade, String regiao) {
+    public NovoClienteDashboardRespostaDTO(Integer idUsuario, String nome, LocalDateTime criadoEm, LocalDate dtNasc, String cidade, String regiao) {
         this.idUsuario = idUsuario;
         this.nome = nome;
         this.criadoEm = criadoEm;
@@ -21,20 +24,26 @@ public class NovoClienteDashboardRespostaDTO {
     }
 
     public Integer getIdUsuario() { return idUsuario; }
+
     public void setIdUsuario(Integer idUsuario) { this.idUsuario = idUsuario; }
 
     public String getNome() { return nome; }
+
     public void setNome(String nome) { this.nome = nome; }
 
-    public java.time.LocalDateTime getCriadoEm() { return criadoEm; }
-    public void setCriadoEm(java.time.LocalDateTime criadoEm) { this.criadoEm = criadoEm; }
+    public LocalDateTime getCriadoEm() { return criadoEm; }
 
-    public java.time.LocalDate getDtNasc() { return dtNasc; }
-    public void setDtNasc(java.time.LocalDate dtNasc) { this.dtNasc = dtNasc; }
+    public void setCriadoEm(LocalDateTime criadoEm) { this.criadoEm = criadoEm; }
+
+    public LocalDate getDtNasc() { return dtNasc; }
+
+    public void setDtNasc(LocalDate dtNasc) { this.dtNasc = dtNasc; }
 
     public String getCidade() { return cidade; }
+
     public void setCidade(String cidade) { this.cidade = cidade; }
 
     public String getRegiao() { return regiao; }
+
     public void setRegiao(String regiao) { this.regiao = regiao; }
 }

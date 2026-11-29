@@ -1,20 +1,27 @@
-package com.hachi.api.DTO.dashboard;
+package com.hachi.api.Entity;
 
-public class OrigemClienteDashboardRespostaDTO {
+import jakarta.persistence.*;
+
+
+@Entity
+@Table(name = "vw_dash_origem_clientes")
+public class OrigemClienteDashboard {
+
+    @Id
+    @Column(name = "localidade")
     private String localidade;
+
+    @Column(name = "quantidade_clientes")
     private Long quantidadeClientes;
 
-    public OrigemClienteDashboardRespostaDTO() {
-    }
-
-    public OrigemClienteDashboardRespostaDTO(String localidade, Long quantidadeClientes) {
-        this.localidade = localidade;
-        this.quantidadeClientes = quantidadeClientes;
+    public OrigemClienteDashboard() {
     }
 
     public String getLocalidade() { return localidade; }
+
     public void setLocalidade(String localidade) { this.localidade = localidade; }
 
     public Long getQuantidadeClientes() { return quantidadeClientes; }
+
     public void setQuantidadeClientes(Long quantidadeClientes) { this.quantidadeClientes = quantidadeClientes; }
 }

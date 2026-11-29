@@ -1,4 +1,7 @@
-package com.hachi.api.DTO.dashboard;
+package com.hachi.api.DTO;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 public class PerfilClienteDashboardRespostaDTO {
     private Integer idUsuario;
@@ -8,14 +11,14 @@ public class PerfilClienteDashboardRespostaDTO {
     private String cidade;
     private String regiao;
     private Long quantidadeVisitas;
-    private java.math.BigDecimal valorTotalGasto;
-    private java.math.BigDecimal ticketMedio;
-    private java.time.LocalDateTime ultimaCompra;
+    private BigDecimal valorTotalGasto;
+    private BigDecimal ticketMedio;
+    private LocalDateTime ultimaCompra;
 
     public PerfilClienteDashboardRespostaDTO() {
     }
 
-    public PerfilClienteDashboardRespostaDTO(Integer idUsuario, String nome, String telefone, Integer idade, String cidade, String regiao, Long quantidadeVisitas, java.math.BigDecimal valorTotalGasto, java.math.BigDecimal ticketMedio, java.time.LocalDateTime ultimaCompra) {
+    public PerfilClienteDashboardRespostaDTO(Integer idUsuario, String nome, String telefone, Integer idade, String cidade, String regiao, Long quantidadeVisitas, BigDecimal valorTotalGasto, BigDecimal ticketMedio, LocalDateTime ultimaCompra) {
         this.idUsuario = idUsuario;
         this.nome = nome;
         this.telefone = telefone;
@@ -29,32 +32,42 @@ public class PerfilClienteDashboardRespostaDTO {
     }
 
     public Integer getIdUsuario() { return idUsuario; }
+
     public void setIdUsuario(Integer idUsuario) { this.idUsuario = idUsuario; }
 
     public String getNome() { return nome; }
+
     public void setNome(String nome) { this.nome = nome; }
 
     public String getTelefone() { return telefone; }
+
     public void setTelefone(String telefone) { this.telefone = telefone; }
 
     public Integer getIdade() { return idade; }
+
     public void setIdade(Integer idade) { this.idade = idade; }
 
     public String getCidade() { return cidade; }
+
     public void setCidade(String cidade) { this.cidade = cidade; }
 
     public String getRegiao() { return regiao; }
+
     public void setRegiao(String regiao) { this.regiao = regiao; }
 
     public Long getQuantidadeVisitas() { return quantidadeVisitas; }
+
     public void setQuantidadeVisitas(Long quantidadeVisitas) { this.quantidadeVisitas = quantidadeVisitas; }
 
-    public java.math.BigDecimal getValorTotalGasto() { return valorTotalGasto; }
-    public void setValorTotalGasto(java.math.BigDecimal valorTotalGasto) { this.valorTotalGasto = valorTotalGasto; }
+    public BigDecimal getValorTotalGasto() { return valorTotalGasto; }
 
-    public java.math.BigDecimal getTicketMedio() { return ticketMedio; }
-    public void setTicketMedio(java.math.BigDecimal ticketMedio) { this.ticketMedio = ticketMedio; }
+    public void setValorTotalGasto(BigDecimal valorTotalGasto) { this.valorTotalGasto = valorTotalGasto; }
 
-    public java.time.LocalDateTime getUltimaCompra() { return ultimaCompra; }
-    public void setUltimaCompra(java.time.LocalDateTime ultimaCompra) { this.ultimaCompra = ultimaCompra; }
+    public BigDecimal getTicketMedio() { return ticketMedio; }
+
+    public void setTicketMedio(BigDecimal ticketMedio) { this.ticketMedio = ticketMedio; }
+
+    public LocalDateTime getUltimaCompra() { return ultimaCompra; }
+
+    public void setUltimaCompra(LocalDateTime ultimaCompra) { this.ultimaCompra = ultimaCompra; }
 }

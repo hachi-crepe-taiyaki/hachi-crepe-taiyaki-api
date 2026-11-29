@@ -1,4 +1,6 @@
-package com.hachi.api.DTO.dashboard;
+package com.hachi.api.DTO;
+
+
 
 public class HorarioVisitaDashboardRespostaDTO {
     private Integer diaSemana;
@@ -17,14 +19,18 @@ public class HorarioVisitaDashboardRespostaDTO {
     }
 
     public Integer getDiaSemana() { return diaSemana; }
+
     public void setDiaSemana(Integer diaSemana) { this.diaSemana = diaSemana; }
 
     public String getNomeDia() { return nomeDia; }
+
     public void setNomeDia(String nomeDia) { this.nomeDia = nomeDia; }
 
     public Integer getHora() { return hora; }
+
     public void setHora(Integer hora) { this.hora = hora; }
 
     public Long getQuantidadeVisitas() { return quantidadeVisitas; }
+
     public void setQuantidadeVisitas(Long quantidadeVisitas) { this.quantidadeVisitas = quantidadeVisitas; }
 }
