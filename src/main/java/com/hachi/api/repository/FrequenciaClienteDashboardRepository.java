@@ -9,11 +9,14 @@ import java.time.LocalDateTime;
 
 public interface FrequenciaClienteDashboardRepository extends JpaRepository<FrequenciaClienteDashboard, Integer> {
 
-    @Query("SELECT e FROM FrequenciaClienteDashboard e WHERE (:idUsuario IS NULL OR e.idUsuario = :idUsuario)
+    @Query("""
+            SELECT e FROM FrequenciaClienteDashboard e WHERE (:idUsuario IS NULL OR e.idUsuario = :idUsuario)
               AND (:nomeCliente IS NULL OR LOWER(e.nomeCliente) LIKE LOWER(CONCAT('%', :nomeCliente, '%')))
               AND (:quantidadeVisitas IS NULL OR e.quantidadeVisitas = :quantidadeVisitas)
               AND (:primeiraVisita IS NULL OR e.primeiraVisita = :primeiraVisita)
-              AND (:ultimaVisita IS NULL OR e.ultimaVisita = :ultimaVisita) ORDER BY e.quantidadeVisitas DESC")
+              AND (:ultimaVisita IS NULL OR e.ultimaVisita = :ultimaVisita)
+            ORDER BY e.quantidadeVisitas DESC
+            """)
     List<FrequenciaClienteDashboard> buscarComFiltros(
             @Param("idUsuario") Integer idUsuario,
             @Param("nomeCliente") String nomeCliente,
