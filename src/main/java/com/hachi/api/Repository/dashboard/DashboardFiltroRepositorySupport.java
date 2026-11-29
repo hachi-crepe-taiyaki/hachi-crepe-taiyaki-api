@@ -1,0 +1,50 @@
+package com.hachi.api.Repository.dashboard;
+
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
+
+import java.util.List;
+import java.util.Map;
+
+@Component
+public class DashboardFiltroRepositorySupport {
+    private final NamedParameterJdbcTemplate jdbcTemplate;
+
+    public DashboardFiltroRepositorySupport(NamedParameterJdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public <T> List<T> buscar(String sql, Map<String, String> filtros,
+                              Map<String, String> colunasPermitidas, RowMapper<T> mapeador) {
+        StringBuilder consulta = new StringBuilder(sql);
+        MapSqlParameterSource parametros = new MapSqlParameterSource();
+        int indice = 0;
+
+        if (filtros != null) {
+            for (Map.Entry<String, String> filtro : filtros.entrySet()) {
+                String valor = filtro.getValue();
+                if (valor == null || valor.isBlank()) {
+                    continue;
+                }
+
+                String coluna = colunasPermitidas.get(filtro.getKey());
+                if (coluna == null) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                            "Filtro não suportado: " + filtro.getKey());
+                }
+
+                String parametro = "filtro" + indice++;
+                consulta.append(consulta.indexOf(" WHERE ") >= 0 ? " AND " : " WHERE ");
+                consulta.append("LOWER(CAST(").append(coluna)
+                        .append(" AS VARCHAR)) LIKE LOWER(:").append(parametro).append(")");
+                parametros.addValue(parametro, "%" + valor.trim() + "%");
+            }
+        }
+
+        return jdbcTemplate.query(consulta.toString(), parametros, mapeador);
+    }
+}
