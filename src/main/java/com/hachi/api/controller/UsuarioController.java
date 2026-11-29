@@ -61,7 +61,7 @@ public class UsuarioController {
     }
 
     @Operation(summary = "Cadastrar usuário", description = "Cria uma conta de cliente. A função é atribuída como cliente pelo servidor; a senha é armazenada usando BCrypt. O cadastro não exige autenticação.")
-    @ApiResponses({@ApiResponse(responseCode = "201", description = "Conta criada."), @ApiResponse(responseCode = "400", description = "Dados obrigatórios inválidos ou fora das regras de validação."), @ApiResponse(responseCode = "409", description = "E-mail já cadastrado.")})
+    @ApiResponses({@ApiResponse(responseCode = "201", description = "Conta criada."), @ApiResponse(responseCode = "400", description = "Dados obrigatórios inválidos ou fora das regras de validação."), @ApiResponse(responseCode = "409", description = "E-mail ou telefone já cadastrado.")})
     @PostMapping
     public ResponseEntity<UsuarioRespostaDTO> cadastrarUsuario(@Valid @RequestBody UsuarioCadastroDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.cadastrarUsuario(dto));
