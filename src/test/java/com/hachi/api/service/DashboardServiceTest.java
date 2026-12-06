@@ -396,4 +396,146 @@ class DashboardServiceTest {
                     null, null, null, null, null);
         }
     }
+
+    @Nested
+    @DisplayName("9.11 Cenários de erro")
+    class FalhasTest {
+
+        @Test
+        @DisplayName("9.11.1 Deve propagar erro ao buscar compras")
+        void devePropagarErroAoBuscarCompras() {
+            // Given
+            Mockito.when(compraRepositorio.buscarComFiltros(null, null, null, null, null,
+                    null, null, null, null)).thenThrow(new IllegalStateException("Erro no repositório"));
+
+            // When / Then
+            Assertions.assertThrows(IllegalStateException.class,
+                    () -> dashboardService.listarCompra(null, null, null, null, null,
+                            null, null, null, null));
+            Mockito.verifyNoInteractions(dashboardMapper);
+        }
+
+        @Test
+        @DisplayName("9.11.2 Deve propagar erro ao buscar feedbacks")
+        void devePropagarErroAoBuscarFeedbacks() {
+            // Given
+            Mockito.when(feedbackRepositorio.buscarComFiltros(null, null, null, null, null, null))
+                    .thenThrow(new IllegalStateException("Erro no repositório"));
+
+            // When / Then
+            Assertions.assertThrows(IllegalStateException.class,
+                    () -> dashboardService.listarFeedback(null, null, null, null, null, null));
+            Mockito.verifyNoInteractions(dashboardMapper);
+        }
+
+        @Test
+        @DisplayName("9.11.3 Deve propagar erro ao buscar tickets diários")
+        void devePropagarErroAoBuscarTicketsDiarios() {
+            // Given
+            Mockito.when(ticketDiarioRepositorio.buscarComFiltros(null, null, null, null))
+                    .thenThrow(new IllegalStateException("Erro no repositório"));
+
+            // When / Then
+            Assertions.assertThrows(IllegalStateException.class,
+                    () -> dashboardService.listarTicketDiario(null, null, null, null));
+            Mockito.verifyNoInteractions(dashboardMapper);
+        }
+
+        @Test
+        @DisplayName("9.11.4 Deve propagar erro ao buscar novos clientes")
+        void devePropagarErroAoBuscarNovosClientes() {
+            // Given
+            Mockito.when(novoClienteRepositorio.buscarComFiltros(null, null, null, null, null, null))
+                    .thenThrow(new IllegalStateException("Erro no repositório"));
+
+            // When / Then
+            Assertions.assertThrows(IllegalStateException.class,
+                    () -> dashboardService.listarNovoCliente(null, null, null, null, null, null));
+            Mockito.verifyNoInteractions(dashboardMapper);
+        }
+
+        @Test
+        @DisplayName("9.11.5 Deve propagar erro ao buscar cartões concluídos")
+        void devePropagarErroAoBuscarCartoesConcluidos() {
+            // Given
+            Mockito.when(cartaoConcluidoRepositorio.buscarComFiltros(null, null, null, null))
+                    .thenThrow(new IllegalStateException("Erro no repositório"));
+
+            // When / Then
+            Assertions.assertThrows(IllegalStateException.class,
+                    () -> dashboardService.listarCartaoConcluido(null, null, null, null));
+            Mockito.verifyNoInteractions(dashboardMapper);
+        }
+
+        @Test
+        @DisplayName("9.11.6 Deve propagar erro ao buscar frequência de clientes")
+        void devePropagarErroAoBuscarFrequenciaDeClientes() {
+            // Given
+            Mockito.when(frequenciaClienteRepositorio.buscarComFiltros(null, null, null, null, null))
+                    .thenThrow(new IllegalStateException("Erro no repositório"));
+
+            // When / Then
+            Assertions.assertThrows(IllegalStateException.class,
+                    () -> dashboardService.listarFrequenciaCliente(null, null, null, null, null));
+            Mockito.verifyNoInteractions(dashboardMapper);
+        }
+
+        @Test
+        @DisplayName("9.11.7 Deve propagar erro ao buscar origem de clientes")
+        void devePropagarErroAoBuscarOrigemDeClientes() {
+            // Given
+            Mockito.when(origemClienteRepositorio.buscarComFiltros(null, null))
+                    .thenThrow(new IllegalStateException("Erro no repositório"));
+
+            // When / Then
+            Assertions.assertThrows(IllegalStateException.class,
+                    () -> dashboardService.listarOrigemCliente(null, null));
+            Mockito.verifyNoInteractions(dashboardMapper);
+        }
+
+        @Test
+        @DisplayName("9.11.8 Deve propagar erro ao buscar horários de visita")
+        void devePropagarErroAoBuscarHorariosDeVisita() {
+            // Given
+            Mockito.when(horarioVisitaRepositorio.buscarComFiltros(null, null, null, null))
+                    .thenThrow(new IllegalStateException("Erro no repositório"));
+
+            // When / Then
+            Assertions.assertThrows(IllegalStateException.class,
+                    () -> dashboardService.listarHorarioVisita(null, null, null, null));
+            Mockito.verifyNoInteractions(dashboardMapper);
+        }
+
+        @Test
+        @DisplayName("9.11.9 Deve propagar erro ao buscar perfis de clientes")
+        void devePropagarErroAoBuscarPerfisDeClientes() {
+            // Given
+            Mockito.when(perfilClienteRepositorio.buscarComFiltros(null, null, null, null, null,
+                    null, null, null, null, null)).thenThrow(new IllegalStateException("Erro no repositório"));
+
+            // When / Then
+            Assertions.assertThrows(IllegalStateException.class,
+                    () -> dashboardService.listarPerfilCliente(null, null, null, null, null,
+                            null, null, null, null, null));
+            Mockito.verifyNoInteractions(dashboardMapper);
+        }
+
+        @Test
+        @DisplayName("9.11.10 Deve propagar erro ao converter resultados para DTO")
+        void devePropagarErroAoConverterResultados() {
+            // Given
+            List<CompraDashboard> compras = List.of(new CompraDashboard());
+            Mockito.when(compraRepositorio.buscarComFiltros(null, null, null, null, null,
+                    null, null, null, null)).thenReturn(compras);
+            Mockito.when(dashboardMapper.paraCompraLista(compras))
+                    .thenThrow(new IllegalStateException("Erro no mapper"));
+
+            // When / Then
+            Assertions.assertThrows(IllegalStateException.class,
+                    () -> dashboardService.listarCompra(null, null, null, null, null,
+                            null, null, null, null));
+            Mockito.verify(compraRepositorio, Mockito.times(1)).buscarComFiltros(null, null, null,
+                    null, null, null, null, null, null);
+        }
+    }
 }
