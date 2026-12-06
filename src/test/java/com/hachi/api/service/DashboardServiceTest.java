@@ -88,8 +88,8 @@ class DashboardServiceTest {
             LocalDate dataCompra = LocalDate.of(2026, 12, 1);
             Integer diaSemana = 2;
             Integer hora = 14;
-            List<CompraDashboard> compras = List.of(Mockito.mock(CompraDashboard.class));
-            List<CompraDashboardRespostaDTO> respostas = List.of(Mockito.mock(CompraDashboardRespostaDTO.class));
+            List<CompraDashboard> compras = List.of(new CompraDashboard());
+            List<CompraDashboardRespostaDTO> respostas = List.of(new CompraDashboardRespostaDTO());
 
             // When
             Mockito.when(compraRepositorio.buscarComFiltros(idResgate, idUsuario, "Marley", idCodigo, valor,
@@ -119,8 +119,8 @@ class DashboardServiceTest {
             Integer nota = 5;
             LocalDateTime dataHora = LocalDateTime.of(2026, 12, 1, 15, 0);
             Integer idUsuario = 2;
-            List<FeedbackDashboard> feedbacks = List.of(Mockito.mock(FeedbackDashboard.class));
-            List<FeedbackDashboardRespostaDTO> respostas = List.of(Mockito.mock(FeedbackDashboardRespostaDTO.class));
+            List<FeedbackDashboard> feedbacks = List.of(new FeedbackDashboard());
+            List<FeedbackDashboardRespostaDTO> respostas = List.of(new FeedbackDashboardRespostaDTO());
 
             // When
             Mockito.when(feedbackRepositorio.buscarComFiltros(idFeedback, nota, "Excelente atendimento",
@@ -150,9 +150,9 @@ class DashboardServiceTest {
             Long quantidadeCompras = 10L;
             BigDecimal ticketMedio = new BigDecimal("32.50");
             BigDecimal valorTotal = new BigDecimal("325.00");
-            List<TicketDiarioDashboard> tickets = List.of(Mockito.mock(TicketDiarioDashboard.class));
+            List<TicketDiarioDashboard> tickets = List.of(new TicketDiarioDashboard());
             List<TicketDiarioDashboardRespostaDTO> respostas =
-                    List.of(Mockito.mock(TicketDiarioDashboardRespostaDTO.class));
+                    List.of(new TicketDiarioDashboardRespostaDTO());
 
             // When
             Mockito.when(ticketDiarioRepositorio.buscarComFiltros(dataCompra, quantidadeCompras,
@@ -181,9 +181,9 @@ class DashboardServiceTest {
             Integer idUsuario = 1;
             LocalDateTime criadoEm = LocalDateTime.of(2026, 12, 1, 10, 0);
             LocalDate dtNasc = LocalDate.of(2000, 5, 10);
-            List<NovoClienteDashboard> clientes = List.of(Mockito.mock(NovoClienteDashboard.class));
+            List<NovoClienteDashboard> clientes = List.of(new NovoClienteDashboard());
             List<NovoClienteDashboardRespostaDTO> respostas =
-                    List.of(Mockito.mock(NovoClienteDashboardRespostaDTO.class));
+                    List.of(new NovoClienteDashboardRespostaDTO());
 
             // When
             Mockito.when(novoClienteRepositorio.buscarComFiltros(idUsuario, "Leonardo", criadoEm,
@@ -213,9 +213,9 @@ class DashboardServiceTest {
             Integer idUsuario = 2;
             LocalDateTime dataConclusao = LocalDateTime.of(2026, 12, 1, 16, 0);
             List<CartaoConcluidoDashboard> cartoes =
-                    List.of(Mockito.mock(CartaoConcluidoDashboard.class));
+                    List.of(new CartaoConcluidoDashboard());
             List<CartaoConcluidoDashboardRespostaDTO> respostas =
-                    List.of(Mockito.mock(CartaoConcluidoDashboardRespostaDTO.class));
+                    List.of(new CartaoConcluidoDashboardRespostaDTO());
 
             // When
             Mockito.when(cartaoConcluidoRepositorio.buscarComFiltros(idConclusao, idUsuario,
@@ -246,9 +246,9 @@ class DashboardServiceTest {
             LocalDateTime primeiraVisita = LocalDateTime.of(2026, 1, 1, 10, 0);
             LocalDateTime ultimaVisita = LocalDateTime.of(2026, 12, 1, 10, 0);
             List<FrequenciaClienteDashboard> frequencias =
-                    List.of(Mockito.mock(FrequenciaClienteDashboard.class));
+                    List.of(new FrequenciaClienteDashboard());
             List<FrequenciaClienteDashboardRespostaDTO> respostas =
-                    List.of(Mockito.mock(FrequenciaClienteDashboardRespostaDTO.class));
+                    List.of(new FrequenciaClienteDashboardRespostaDTO());
 
             // When
             Mockito.when(frequenciaClienteRepositorio.buscarComFiltros(idUsuario, "Julia",
@@ -275,9 +275,9 @@ class DashboardServiceTest {
         void deveListarOrigemClienteComSucesso() {
             // Given
             Long quantidadeClientes = 20L;
-            List<OrigemClienteDashboard> origens = List.of(Mockito.mock(OrigemClienteDashboard.class));
+            List<OrigemClienteDashboard> origens = List.of(new OrigemClienteDashboard());
             List<OrigemClienteDashboardRespostaDTO> respostas =
-                    List.of(Mockito.mock(OrigemClienteDashboardRespostaDTO.class));
+                    List.of(new OrigemClienteDashboardRespostaDTO());
 
             // When
             Mockito.when(origemClienteRepositorio.buscarComFiltros("Centro", quantidadeClientes))
@@ -307,9 +307,9 @@ class DashboardServiceTest {
             Integer hora = 14;
             Long quantidadeVisitas = 8L;
             List<HorarioVisitaDashboard> horarios =
-                    List.of(Mockito.mock(HorarioVisitaDashboard.class));
+                    List.of(new HorarioVisitaDashboard());
             List<HorarioVisitaDashboardRespostaDTO> respostas =
-                    List.of(Mockito.mock(HorarioVisitaDashboardRespostaDTO.class));
+                    List.of(new HorarioVisitaDashboardRespostaDTO());
 
             // When
             Mockito.when(horarioVisitaRepositorio.buscarComFiltros(diaSemana, "Terca-feira",
@@ -342,9 +342,9 @@ class DashboardServiceTest {
             BigDecimal ticketMedio = new BigDecimal("50.00");
             LocalDateTime ultimaCompra = LocalDateTime.of(2026, 12, 1, 18, 0);
             List<PerfilClienteDashboard> perfis =
-                    List.of(Mockito.mock(PerfilClienteDashboard.class));
+                    List.of(new PerfilClienteDashboard());
             List<PerfilClienteDashboardRespostaDTO> respostas =
-                    List.of(Mockito.mock(PerfilClienteDashboardRespostaDTO.class));
+                    List.of(new PerfilClienteDashboardRespostaDTO());
 
             // When
             Mockito.when(perfilClienteRepositorio.buscarComFiltros(idUsuario, "Marley", "11999999999",
