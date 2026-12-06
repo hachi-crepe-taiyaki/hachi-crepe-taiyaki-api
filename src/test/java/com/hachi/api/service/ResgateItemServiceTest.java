@@ -68,8 +68,14 @@ class ResgateItemServiceTest {
             ArgumentCaptor<ResgateItemEvent> eventoCaptor = ArgumentCaptor.forClass(ResgateItemEvent.class);
             Mockito.verify(publicadorEventos, Mockito.times(1)).publishEvent(eventoCaptor.capture());
             Assertions.assertSame(usuario, eventoCaptor.getValue().getUsuario());
-            Mockito.verifyNoInteractions(resgateItemRepositorio);
-            Mockito.verify(usuarioRepositorio, Mockito.never()).save(usuario);
+
+            // Os dois ouvintes processam o mesmo evento publicado pelo serviço.
+            resgateItemService.registrarResgateItem(eventoCaptor.getValue());
+            resgateItemService.descontarSelosUsuario(eventoCaptor.getValue());
+
+            Assertions.assertEquals(selosDepois, usuario.getSelos());
+            Mockito.verify(resgateItemRepositorio, Mockito.times(1)).save(Mockito.any(ResgateItem.class));
+            Mockito.verify(usuarioRepositorio, Mockito.times(1)).save(usuario);
         }
 
         @Test
@@ -109,6 +115,7 @@ class ResgateItemServiceTest {
             Assertions.assertEquals("Você precisa de pelo menos 12 selos para resgatar um item.", exception.getReason());
             Assertions.assertEquals(11, usuario.getSelos());
             Mockito.verifyNoInteractions(resgateItemRepositorio);
+            Mockito.verifyNoInteractions(publicadorEventos);
             Mockito.verify(usuarioRepositorio, Mockito.never()).save(usuario);
         }
 
@@ -145,6 +152,7 @@ class ResgateItemServiceTest {
             Assertions.assertEquals(HttpStatus.FORBIDDEN, exception.getStatusCode());
             Assertions.assertEquals("Você só pode resgatar um item para a sua própria conta.", exception.getReason());
             Mockito.verifyNoInteractions(usuarioRepositorio);
+            Mockito.verifyNoInteractions(publicadorEventos);
             Mockito.verifyNoInteractions(resgateItemRepositorio);
         }
 
