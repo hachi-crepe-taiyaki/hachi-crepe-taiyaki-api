@@ -2,6 +2,7 @@ package com.hachi.api.service;
 
 import com.hachi.api.Entity.ResgateItem;
 import com.hachi.api.Entity.Usuario;
+import com.hachi.api.Service.ResgateItemEvent;
 import com.hachi.api.Repository.ResgateItemRepository;
 import com.hachi.api.Repository.UsuarioRepository;
 import org.junit.jupiter.api.Assertions;
@@ -11,10 +12,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -28,6 +31,8 @@ class ResgateItemServiceTest {
     private UsuarioRepository usuarioRepositorio;
     @Mock
     private ResgateItemRepository resgateItemRepositorio;
+    @Mock
+    private ApplicationEventPublisher publicadorEventos;
 
     @InjectMocks
     private com.hachi.api.Service.ResgateItemService resgateItemService;
@@ -59,9 +64,12 @@ class ResgateItemServiceTest {
             Assertions.assertDoesNotThrow(() -> resgateItemService.resgatarItem(idUsuario, idUsuario));
 
             // Then
-            Assertions.assertEquals(selosDepois, usuario.getSelos());
-            Mockito.verify(resgateItemRepositorio, Mockito.times(1)).save(Mockito.any(ResgateItem.class));
-            Mockito.verify(usuarioRepositorio, Mockito.times(1)).save(usuario);
+            Assertions.assertEquals(selosAntes, usuario.getSelos());
+            ArgumentCaptor<ResgateItemEvent> eventoCaptor = ArgumentCaptor.forClass(ResgateItemEvent.class);
+            Mockito.verify(publicadorEventos, Mockito.times(1)).publishEvent(eventoCaptor.capture());
+            Assertions.assertSame(usuario, eventoCaptor.getValue().getUsuario());
+            Mockito.verifyNoInteractions(resgateItemRepositorio);
+            Mockito.verify(usuarioRepositorio, Mockito.never()).save(usuario);
         }
 
         @Test
@@ -74,11 +82,13 @@ class ResgateItemServiceTest {
             usuario.setAtualizadoEm(dataAtualizacao);
 
             // When
-            Mockito.when(usuarioRepositorio.findByIdUsuario(idUsuario)).thenReturn(usuario);
-            resgateItemService.resgatarItem(idUsuario, idUsuario);
+            ResgateItemEvent evento = new ResgateItemEvent(usuario);
+            resgateItemService.descontarSelosUsuario(evento);
 
             // Then
+            Assertions.assertEquals(0, usuario.getSelos());
             Assertions.assertEquals(dataAtualizacao, usuario.getAtualizadoEm());
+            Mockito.verify(usuarioRepositorio, Mockito.times(1)).save(usuario);
         }
 
         @Test
@@ -204,6 +214,48 @@ class ResgateItemServiceTest {
 
             Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
             Assertions.assertEquals(20, usuarioInativo.getSelos());
+            Mockito.verifyNoInteractions(resgateItemRepositorio);
+        }
+    }
+
+    @Nested
+    @DisplayName("6.2 Cenários dos ouvintes do evento ResgateItemEvent")
+    class OuvintesEventoResgateItemTest {
+
+        @Test
+        @DisplayName("6.2.1 Deve registrar resgate_item quando evento for recebido")
+        void deveRegistrarResgateItemAoReceberEvento() {
+            // Given
+            Usuario usuario = criarUsuario(1, 1, 12);
+            ResgateItemEvent evento = new ResgateItemEvent(usuario);
+
+            // When
+            resgateItemService.registrarResgateItem(evento);
+
+            // Then
+            ArgumentCaptor<ResgateItem> resgateCaptor = ArgumentCaptor.forClass(ResgateItem.class);
+            Mockito.verify(resgateItemRepositorio, Mockito.times(1)).save(resgateCaptor.capture());
+            Assertions.assertSame(usuario, resgateCaptor.getValue().getUsuario());
+            Assertions.assertNotNull(resgateCaptor.getValue().getDataResgate());
+            Mockito.verifyNoInteractions(usuarioRepositorio);
+        }
+
+        @Test
+        @DisplayName("6.2.2 Deve descontar 12 selos quando evento for recebido")
+        void deveDescontarSelosAoReceberEvento() {
+            // Given
+            Usuario usuario = criarUsuario(1, 1, 15);
+            LocalDateTime dataAtualizacao = LocalDateTime.of(2026, 1, 1, 10, 0);
+            usuario.setAtualizadoEm(dataAtualizacao);
+            ResgateItemEvent evento = new ResgateItemEvent(usuario);
+
+            // When
+            resgateItemService.descontarSelosUsuario(evento);
+
+            // Then
+            Assertions.assertEquals(3, usuario.getSelos());
+            Assertions.assertEquals(dataAtualizacao, usuario.getAtualizadoEm());
+            Mockito.verify(usuarioRepositorio, Mockito.times(1)).save(usuario);
             Mockito.verifyNoInteractions(resgateItemRepositorio);
         }
     }
