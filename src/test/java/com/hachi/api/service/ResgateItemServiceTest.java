@@ -134,8 +134,8 @@ class ResgateItemServiceTest {
                     () -> resgateItemService.resgatarItem(idUsuario, idUsuario));
 
             Assertions.assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
-            Mockito.verifyNoInteractions(resgateItemRepositorio)
-            Mockito.verifyNoInteractions(publicadorEventos);;
+            Mockito.verifyNoInteractions(resgateItemRepositorio);
+            Mockito.verifyNoInteractions(publicadorEventos);
         }
 
         @Test
@@ -170,8 +170,8 @@ class ResgateItemServiceTest {
 
             // Then
             Assertions.assertEquals(HttpStatus.FORBIDDEN, exception.getStatusCode());
-            Mockito.verifyNoInteractions(usuarioRepositorio)
-            Mockito.verifyNoInteractions(publicadorEventos);;
+            Mockito.verifyNoInteractions(usuarioRepositorio);
+            Mockito.verifyNoInteractions(publicadorEventos);
         }
 
         @Test
@@ -187,8 +187,8 @@ class ResgateItemServiceTest {
 
             // Then
             Assertions.assertEquals(HttpStatus.FORBIDDEN, exception.getStatusCode());
-            Mockito.verifyNoInteractions(usuarioRepositorio)
-            Mockito.verifyNoInteractions(publicadorEventos);;
+            Mockito.verifyNoInteractions(usuarioRepositorio);
+            Mockito.verifyNoInteractions(publicadorEventos);
         }
 
         @Test
@@ -206,8 +206,8 @@ class ResgateItemServiceTest {
 
             Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
             Assertions.assertEquals("Usuário não encontrado ou inativo.", exception.getReason());
-            Mockito.verifyNoInteractions(resgateItemRepositorio)
-            Mockito.verifyNoInteractions(publicadorEventos);;
+            Mockito.verifyNoInteractions(resgateItemRepositorio);
+            Mockito.verifyNoInteractions(publicadorEventos);
         }
 
         @Test
@@ -226,8 +226,8 @@ class ResgateItemServiceTest {
 
             Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
             Assertions.assertEquals(20, usuarioInativo.getSelos());
-            Mockito.verifyNoInteractions(resgateItemRepositorio)
-            Mockito.verifyNoInteractions(publicadorEventos);;
+            Mockito.verifyNoInteractions(resgateItemRepositorio);
+            Mockito.verifyNoInteractions(publicadorEventos);
         }
     }
 
